@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5ee">
+  <meta name="description" content="归图作品集演示。用合成商品图体验 ABCD 编排、跨类复用、拖拽和详情连续预览。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>归图 · 商品图片编排演示</title>
+  <link rel="icon" href="./assets/jacket-front.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" type="button" data-view="home" aria-label="归图首页">
+      <span class="brand-icon" data-icon="brand"></span>
+      <span><strong>归图</strong><small>商品图片工作台</small></span>
+    </button>
+    <nav aria-label="演示页面">
+      <button type="button" class="nav-button" id="nav-home" data-view="home" aria-current="page">首页</button>
+      <button type="button" class="nav-button" id="nav-work" data-view="work">示例工作台</button>
+    </nav>
+  </header>
+
+  <main class="home page" id="home">
+    <section class="intro">
+      <div class="intro-copy">
+        <span class="mode-label"><i></i> 作品集演示</span>
+        <h1>商品图片<br>编排工作台<span>。</span></h1>
+        <p>把商品图排到正确位置。用模拟素材体验顺序选图、跨类复用、拖拽与详情页连续预览。</p>
+        <button class="button primary intro-action" type="button" id="start-demo" data-view="work">进入示例工作台 <span data-icon="arrow"></span></button>
+      </div>
+      <figure class="hero-image">
+        <img src="./assets/cover.jpg" width="1040" height="645" alt="山雾工装夹克的合成示例，包含模特、商品正面与面料细节">
+        <figcaption><strong>山雾工装夹克</strong><span>12 张详情切片</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="demo-title">
+      <div class="section-head"><h2 id="demo-title">选择示例商品</h2><span id="demo-count"></span></div>
+      <div class="catalog-grid" id="home-catalog"></div>
+    </section>
+
+    <section class="scope-note" aria-labelledby="scope-title">
+      <span class="scope-icon" data-icon="info"></span>
+      <div><h2 id="scope-title">在线演示范围</h2>
+      <p>仅使用公开合成素材。编排在当前页面内生效，刷新后恢复示例。文件夹与 ZIP 导入、格式转换、项目保存和批量导出由本地完整版提供。</p></div>
+    </section>
+  </main>
+
+  <main class="workbench page" id="workspace" hidden>
+    <div class="work-toolbar">
+      <div><span class="mode-label"><i></i> 示例项目</span><h1>图片编排</h1></div>
+      <p>仅编排公开示例 · 刷新后恢复预设<br><span>文件导入、格式转换、项目保存和导出由本地版提供。</span></p>
+      <button class="button secondary" type="button" id="reset"><span data-icon="reset"></span>恢复示例编排</button>
+    </div>
+
+    <div class="work-grid">
+      <aside class="panel products" aria-labelledby="product-title">
+        <header class="panel-head"><h2 id="product-title">商品图包</h2><span class="count" id="product-count"></span></header>
+        <div class="product-list" id="product-list"></div>
+      </aside>
+
+      <section class="panel library" aria-labelledby="asset-title">
+        <header class="panel-head library-head">
+          <div><span class="eyebrow">原始素材库</span><h2 id="asset-title"></h2></div>
+          <label class="select-wrap" for="source"><span class="sr-only">素材来源</span><select id="source"></select></label>
+        </header>
+        <div class="select-note" id="select-note"></div>
+        <div class="library-scroll"><div class="asset-grid" id="assets"></div></div>
+      </section>
+
+      <aside class="panel editor" aria-labelledby="order-title">
+        <header class="panel-head"><h2 id="order-title">ABCD 编排</h2><span class="count" id="output-count"></span></header>
+        <div class="editor-scroll" id="groups"></div>
+        <div class="editor-foot">编号随顺序即时更新</div>
+      </aside>
+    </div>
+    <div class="work-foot"><span><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> 切换类别</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销编排</span></div>
+  </main>
+
+  <footer class="site-footer"><span>归图 · 作品集演示</span><span>合成商品素材 · 静态网页</span></footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-head"><div><div class="eyebrow" id="dialog-kicker"></div><h2 id="dialog-title"></h2></div>
+      <button type="button" class="icon-button" id="dialog-close" aria-label="关闭" data-icon="close"></button></header>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" class="notice" hidden></div>
+</body>
+</html>
